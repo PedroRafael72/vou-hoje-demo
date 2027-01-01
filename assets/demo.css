@@ -1,0 +1,85 @@
+/* A faixa de demonstração, os avisos e a escolha de conta. O resto é o estilo do próprio site. */
+.demo-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding: 0.5rem 1rem;
+  background: #1a1512;
+  color: #f7f4f1;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.demo-barra p { margin: 0; }
+.demo-barra strong { font-weight: 700; }
+.demo-barra nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.375rem; }
+.demo-barra nav span { margin-right: 0.25rem; opacity: 0.75; }
+.demo-barra a {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0 0.75rem;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.demo-barra a[aria-current] { background: #ffc629; color: #1a1512; text-decoration: none; }
+.demo-barra a:focus-visible { outline: 2px solid #ffc629; outline-offset: 2px; }
+
+.demo-aviso {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: 5.5rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  transform: translateX(-50%);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.125rem;
+  background: #1a1512;
+  color: #fff;
+  font-weight: 500;
+  text-wrap: balance;
+  visibility: hidden;
+}
+.demo-aviso[data-aberto] { visibility: visible; }
+
+.demo-escolha {
+  margin: auto;
+  width: min(26rem, calc(100vw - 2rem));
+  border: 2px solid #1a1512;
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  background: #fff;
+  color: #1a1512;
+}
+.demo-escolha::backdrop { background: rgb(26 21 18 / 0.6); }
+.demo-escolha h2 { margin: 0; font-family: var(--fonte-titulo), sans-serif; font-size: 1.5rem; line-height: 1.1; font-weight: 900; }
+.demo-escolha p { margin: 0.5rem 0 1rem; color: #5d534c; }
+.demo-escolha a,
+.demo-escolha button {
+  display: flex;
+  width: 100%;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.625rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.demo-escolha a { background: #1d3fbb; color: #fff; }
+.demo-escolha a + a { background: #ffc629; color: #1a1512; }
+.demo-escolha button { border: 1px solid #e3dcd6; background: #fff; }
+.demo-escolha :focus-visible { outline: 2px solid #1a1512; outline-offset: 2px; }
+
+/* No celular a faixa cabe em duas linhas: a frase e as três escolhas lado a lado. */
+@media (max-width: 40rem) {
+  .demo-barra { padding: 0.5rem 0.75rem; font-size: 0.8125rem; }
+  .demo-barra nav { flex-wrap: nowrap; gap: 0; }
+  .demo-barra nav span { display: none; }
+  .demo-barra a { padding: 0 0.625rem; white-space: nowrap; }
+}
